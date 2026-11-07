@@ -54,9 +54,10 @@ export const WORK = [
     date: "June 2026 – present",
     location: "Remote",
     bullets: [
-      "23 PRs on OWASP Nest (18 merged, 5 open) across Django/GraphQL backend, TypeScript frontend, Terraform/AWS infra, and GitHub Actions CI.",
-      "AWS/Terraform: split bootstrap state by environment (#5205), migrate runtime secrets from SSM to AWS Secrets Manager (#5141), and ship dependabot security remediation (#5365, #5370).",
-      "Backend: multi-category event filtering on list_events (#4144), Algolia cache_key collision fix for concurrent search (#3825), Django entity model cleanup (#3793); open — Sponsors Program (#4520), Slack reaction moderation (#5034).",
+      "Separated staging and production AWS infrastructure into 2 independent Terraform bootstrap states with environment-scoped IAM policies; added unit and LocalStack integration tests for the isolation",
+      "Implemented a 2-phase credentials migration from SSM to KMS-encrypted Secrets Manager, retaining configuration in SSM; added ECS runtime changes and tests for secret preservation and scoped access",
+      "Built a NestBot regression evaluation framework with 28 cases covering intent routing, tool use, and response keywords; implemented 3 deterministic evaluators, fixture-backed RAG runs, and JSON reports",
+      "Enabled multi-category event queries and corrected search and reporting behavior by fixing Algolia cache keys and maximum-value aggregation for project metrics",
     ],
   },
   {
@@ -65,9 +66,9 @@ export const WORK = [
     date: "May 2026 – July 2026",
     location: "Remote",
     bullets: [
-      // "Authored M2Fortify scanner enhancement proposal — OS-aware YAML checks, role-based scan profiles, sensitive-service audits (SSH, sudo, Docker, cron), and deep credential-path scanning with concrete remediation commands.",
-      "Validated deception mines across Arch Linux, CentOS, Windows, and Docker Ubuntu — deployed 15 active mines, ran attacker-style triggers (aws sts, psql, mongosh/pymongo, ssh, strace, kubectl), and documented pass/fail outcomes in a master test matrix.",
-      "Benchmarked mine2 against Canarytokens.org and Tracebit; ran M2Fortify quality scans (36 checks, 142 findings) and mapped capabilities to NIST CSF 2.0 to prioritize trigger bugs and product gaps.",
+      "Established a Linux security baseline using 36 checks in 'M2Fortify' that produced 142 findings; mapped demonstrated scanner and deception capabilities to NIST CSF 2.0",
+      "Documented deception-trigger failures with reproducible credential, process, file, and network scenarios; compared deployment and alerting workflows against Canarytokens and Tracebit",
+      "Proposed 5 scanner enhancements for OS-aware checks, service hardening, permissions, role-based profiles, and safe credential scanning; supplied detection commands and remediation steps",
     ],
   },
   {
