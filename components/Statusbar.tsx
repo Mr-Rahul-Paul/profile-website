@@ -4,6 +4,7 @@ export default function Statusbar() {
       <div className="hidden sm:flex items-center gap-6">
         <span>[H] home</span>
         <span>[W] work</span>
+        <span>[B] blogs</span>
         <span>[O] oss</span>
         <span>[S] stack</span>
         <span>[C] contact</span>

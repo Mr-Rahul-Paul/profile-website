@@ -8,6 +8,7 @@ import { useState } from "react";
 const navLinks = [
   { href: "/", label: "home", kbd: "H" },
   { href: "/work", label: "work", kbd: "W" },
+  { href: "/blogs", label: "blogs", kbd: "B" },
   { href: "/oss", label: "oss", kbd: "O" },
   { href: "/stack", label: "stack", kbd: "S" },
   { href: "/contact", label: "contact", kbd: "C" },
@@ -28,7 +29,8 @@ export default function Topbar() {
         {/* Desktop Nav */}
         <nav className="hidden sm:flex items-center gap-4 text-dim">
           {navLinks.map((link) => {
-            const isActive = pathname === link.href;
+            const isActive =
+              link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
 
             return (
               <Link
