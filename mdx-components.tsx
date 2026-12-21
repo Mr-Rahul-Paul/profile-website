@@ -1,6 +1,5 @@
 import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
-import Figure from "./components/blogs/Figure";
 
 // Styles for every element a post's Markdown can produce.
 // Black page, white text: headings large, body small.
@@ -76,7 +75,6 @@ const components: MDXComponents = {
   ),
   td: (props) => <td className="border-b border-neutral-900 py-2 pr-4 align-top" {...props} />,
   // Plain Markdown images: ![alt](/blogs/slug/file.png)
-  // For sized, optimised images use <Figure src={imported} /> instead.
   img: ({ alt = "", ...props }) => (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -87,7 +85,6 @@ const components: MDXComponents = {
       {...props}
     />
   ),
-  Figure,
 };
 
 export function useMDXComponents(): MDXComponents {

@@ -1,12 +1,7 @@
 import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 
-const nextConfig: NextConfig = {
-  pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
-  images: {
-    formats: ["image/avif", "image/webp"],
-  },
-};
+const nextConfig: NextConfig = {};
 
 // Plugins are named by string so they work with Turbopack.
 const withMDX = createMDX({

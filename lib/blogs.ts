@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 // Every post is a folder: content/blogs/<slug>/index.mdx
-// with its images next to it. The folder name is the URL.
+// The folder name is the URL.
 export type PostMeta = {
   title: string;
   date: string; // YYYY-MM-DD
@@ -37,11 +37,11 @@ export async function getPost(slug: string): Promise<Post> {
   return { ...(mod.metadata as PostMeta), slug, readingMinutes: readingMinutes(slug) };
 }
 
-/** Published posts, newest first. Drafts show in `npm run dev`, or in a build with SHOW_DRAFTS=1. */
+/** Published posts, newest first. Drafts show in `npm run dev`. */
 export async function getPosts(): Promise<Post[]> {
   const posts = await Promise.all(getSlugs().map(getPost));
   return posts
-    .filter((p) => !p.draft || process.env.NODE_ENV === "development" || process.env.SHOW_DRAFTS === "1")
+    .filter((p) => !p.draft || process.env.NODE_ENV === "development")
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 

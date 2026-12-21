@@ -1,7 +1,3 @@
-// Inline SVG: no extra request, sharp at any zoom, text stays selectable.
-// To use an Excalidraw drawing instead: export it as SVG or PNG into this
-// folder, import it in index.mdx and render it with <Figure />.
-
 const box = "fill-black stroke-neutral-500";
 const t = "fill-white font-mono";
 const sub = "fill-neutral-400 font-mono";
