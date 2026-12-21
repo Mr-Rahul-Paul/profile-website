@@ -58,18 +58,10 @@ export default async function PostPage({ params }: Props) {
 
         <Body />
 
-        <footer className="mt-16 border-t border-neutral-800 pt-6 pb-4 flex justify-between font-mono text-xs text-neutral-500">
+        <footer className="mt-16 border-t border-neutral-800 pt-6 pb-4 font-mono text-xs text-neutral-500">
           <Link href="/blogs" className="hover:text-white transition-colors">
             ← all blogs
           </Link>
-          <a
-            href={`https://github.com/Mr-Rahul-Paul/profile-website/blob/main/content/blogs/${slug}/index.mdx`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-white transition-colors"
-          >
-            source ↗
-          </a>
         </footer>
       </article>
     </>
