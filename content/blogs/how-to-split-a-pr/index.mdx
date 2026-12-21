@@ -1,0 +1,99 @@
+import SplitDiagram from "./SplitDiagram";
+
+export const metadata = {
+  title: "How I split a 217-file PR into ones people could review",
+  date: "2026-12-20",
+  summary: "Cutting an unreviewable PR into small ones with plain git.",
+  tags: ["git", "open source", "owasp nest"],
+};
+
+At OWASP Nest I was building **NestBot**, an AI assistant that lives in Slack. I worked on it in phases, and phase 5 grew and grew: an evaluation framework, backend changes, AWS infrastructure for staging, deploy workflows. All on one branch, all in one PR.
+
+The first version of that PR touched **1,635 files**. Most of that was drift from being far behind the base branch, so I closed it and opened a cleaner one. That one was still **217 files, +14,220 −2,963**. The AI reviewer looked at it and skipped it with a single line: *"Too many files!"*
+
+If a bot won't read it, a maintainer won't either. The feedback was simple: split it.
+
+<SplitDiagram />
+
+## Why big PRs don't get merged
+
+It's not that reviewers are lazy. A 200-file PR mixes changes that need *different* reviewers and carry *different* risk:
+
+- Infrastructure (Terraform, ECR repositories) needs someone who owns the AWS account.
+- Backend logic needs someone who knows the Django app.
+- An evaluation framework is new code that can't break anything, so it should be the easiest approval of all. Instead it was stuck behind everything else.
+
+One PR means one review has to cover all of it, and one comment anywhere blocks the whole thing.
+
+## Step 1: map what's actually in the branch
+
+Before cutting anything, I needed to see which files had changed:
+
+```bash
+git fetch
+git diff --stat origin/feature/nestbot-ai-assistant...nestbotphase5
+```
+
+The three dots (`...`) matter: they compare against the point where the branch split off, so you see *your* changes and not everything that landed on the base since.
+
+That list made the slices obvious: `infrastructure/` for the ECR repositories, `backend/apps/` for the assistant code, `backend/tests/evaluation/` for the eval framework, and `.github/workflows/` plus deploy config for staging.
+
+## Step 2: one new branch per slice, taking only its files
+
+For each slice I started a fresh branch **from the base**, not from my big branch, and copied over only the paths that belonged to it:
+
+```bash
+git checkout -b nestbot-staging origin/feature/nestbot-ai-assistant
+git checkout nestbotphase5 -- infrastructure/
+git commit -s -S -m "Add NestBot ECR repositories"
+git push -u origin nestbot-staging
+```
+
+The second line is the whole trick: `git checkout <branch> -- <path>` makes those files look like they do on the other branch. No cherry-picking commits that mix ten concerns.
+
+When one file holds changes for two slices, add `-p` (`git checkout -p nestbotphase5 -- <file>`) and pick the hunks you want.
+
+## Step 3: give every PR one job, and say so
+
+Each PR description says what it is and, more importantly, what it **isn't**:
+
+> Split per review: this PR now only creates the NestBot ECR repositories.
+>
+> - Backend changes: #6026
+> - Image build/push + NestBot service (flag off): follow-up PR to main
+
+The result:
+
+| PR | What | Size | Status |
+|---|---|---|---|
+| #5810 | ECR repositories for staging | 16 files | merged |
+| #6026 | Backend changes | 62 files | merged |
+| #5844 | Evaluation framework (PoC) | 15 files | in review |
+| next | Deploy and Slack routing | — | planned |
+
+#6026 merged in **under two days**, six minutes after #5810. The 217-file PR never merged at all. Small PRs don't just get reviewed faster, they get reviewed at all.
+
+## Step 4: the boring stuff that still blocks you
+
+Two CI checks failed on nearly every PR in this saga, and both are about commits, not code:
+
+- **Sign-off** (`Signed-off-by:` trailer): add `-s` to `git commit`.
+- **Signed commits** (GPG/SSH signature): add `-S`, or set it once with `git config commit.gpgsign true`.
+
+If you've already committed without them, fix the whole branch in one go:
+
+```bash
+git rebase --signoff -S origin/feature/nestbot-ai-assistant
+git push --force-with-lease
+```
+
+Use `--force-with-lease`, never bare `--force`: it refuses to overwrite the branch if someone else pushed to it since you last fetched.
+
+## What I'd do differently
+
+- **Split by reviewer, not by size.** "Who needs to approve this?" is the question that finds the seams.
+- **Keep the boring PR boring.** #5810 sat for a month while it still carried backend changes. It merged two days after I moved them to #6026.
+- **Never let a branch fall far behind.** The 1,635-file version was mostly drift. Merge or rebase the base branch in every few days.
+- **If it's over ~400 lines, it's probably two PRs.**
+
+The goal was the same before and after the split. What changed was how easy it was to say yes to.

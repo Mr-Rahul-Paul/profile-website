@@ -9,7 +9,13 @@ export default function KeyboardManager() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const activeElement = document.activeElement;
-      if (activeElement && activeElement.tagName === "INPUT") return;
+      if (
+        activeElement &&
+        (activeElement.tagName === "INPUT" ||
+          activeElement.tagName === "TEXTAREA" ||
+          (activeElement as HTMLElement).isContentEditable)
+      )
+        return;
 
       const key = e.key;
 
@@ -17,6 +23,7 @@ export default function KeyboardManager() {
 
       if (key.toLowerCase() === "h") router.push("/");
       if (key.toLowerCase() === "w") router.push("/work");
+      if (key.toLowerCase() === "b") router.push("/blogs");
       if (key.toLowerCase() === "o") router.push("/oss");
       if (key.toLowerCase() === "s") router.push("/stack");
       if (key.toLowerCase() === "c") router.push("/contact");
